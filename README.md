@@ -32,19 +32,19 @@ Any Logitech HID++ 2.0 mouse, trackball or trackpad. Keyboards, webcams and othe
 
 Other mice get a generic silhouette. A non-Logitech HID mouse gets forward, back and middle remapping and directional gestures. It appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of the list. DPI, haptics, SmartShift and the thumb wheel need HID++ 2.0.
 
-## Install
-
-1. Download `MouseMaster.zip` from the [latest release](https://github.com/tajshaik24/mouse-master/releases/latest). It needs macOS 13 or later on Apple Silicon.
-2. Unzip it and drag `MouseMaster.app` to your Applications folder. The app is signed with Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.
-3. On first launch, allow **Accessibility** and **Input Monitoring** in System Settings › Privacy & Security. Button remapping and gestures need both.
-
-Coming from version 1.4.4 or earlier? Those versions can't update themselves. Install the latest release as above. macOS asks for both permissions again because the signing changed.
-
 ## Updates
 
 Mouse Master updates itself. Choose **Check for Updates…** in the menu-bar menu or the **MouseMaster** app menu. It also checks once a day and shows an update window when a new version is out.
 
 Turn on "Automatically download and install updates in the future" in that window, and updates download in the background and install when you quit Mouse Master. Each update is checked against GitHub's checksum and must be signed by the same developer as your installed copy, so your permissions carry over.
+
+## Download
+
+**[Download Mouse Master for macOS](https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip)**
+
+macOS 13 or later · Apple Silicon · Signed and notarized
+
+Unzip it and move Mouse Master to Applications. On first launch, allow **Accessibility** and **Input Monitoring** in System Settings › Privacy & Security; button remapping and gestures need both. Coming from version 1.4.4 or earlier? Install this version by hand once, and macOS will ask for both permissions again.
 
 ## About this repo
 
