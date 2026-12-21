@@ -127,8 +127,11 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .cursor { position: absolute; left: 0; top: 0; width: 22px; height: 28px; z-index: 20; pointer-events: none; will-change: transform; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.4)); }
 
 .steps { list-style: none; margin: 20px auto 0; padding: 0; max-width: 780px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.steps li { border-top: 2px solid var(--line); padding-top: 8px; font-size: 14px; color: var(--text-2); line-height: 1.35; }
+.steps li { border-top: 2px solid var(--line); font-size: 14px; color: var(--text-2); line-height: 1.35; }
 .steps li.on { border-top-color: var(--accent); color: var(--text); }
+.steps button { display: block; width: 100%; padding: 8px 0 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.steps button:hover { color: var(--text); }
+.steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 
 section { padding: 56px 0; }
 section.alt { background: var(--bg-alt); }
@@ -193,10 +196,10 @@ footer p { margin: 0 0 6px; }
     </div>
   </div>
   <ol class="steps" id="steps">
-    <li>Pick a mouse in the sidebar.</li>
-    <li>Drag DPI. The mouse reports the value back.</li>
-    <li>Switch the wheel between Ratchet, SmartShift and Free Spin.</li>
-    <li>Remap the Forward button to Mission Control.</li>
+    <li><button type="button">Pick a mouse in the sidebar.</button></li>
+    <li><button type="button">Drag DPI. The mouse reports the value back.</button></li>
+    <li><button type="button">Switch the wheel between Ratchet, SmartShift and Free Spin.</button></li>
+    <li><button type="button">Remap the Forward button to Mission Control.</button></li>
   </ol>
 </div>
 
@@ -353,7 +356,9 @@ footer p { margin: 0 0 6px; }
   /* ---- scene state as a pure function of time (ms) ---- */
   var T_SEL = 1700, T_DRAG0 = 3100, T_DRAG1 = 4900, T_FREE = 6600, T_SMART = 8000, T_MENU = 9700, T_PICK = 11100;
   var stepEls = document.querySelectorAll("#steps li");
-  var cur = 0;
+  // where each step's part of the loop starts, and (for reduced motion) a moment showing its result
+  var STEP_AT = [350, 2200, 5800, 8800], STEP_DONE = [2100, 5700, 8700, END];
+  var cur = 0, picked = -1;
   function fmt(v) { return String(Math.round(v / 50) * 50); }
   function segState(t) {
     // returns [fromIndex, toIndex, spring progress]
@@ -409,13 +414,17 @@ footer p { margin: 0 0 6px; }
 
     // step list
     var s = t < 2200 ? 0 : t < 5800 ? 1 : t < 8800 ? 2 : 3;
-    for (var k = 0; k < stepEls.length; k++) stepEls[k].className = (!reduce && k === s) ? "on" : "";
+    if (reduce) s = picked;
+    for (var k = 0; k < stepEls.length; k++) {
+      stepEls[k].className = k === s ? "on" : "";
+      stepEls[k].firstChild.setAttribute("aria-current", k === s ? "step" : "false");
+    }
   }
 
   /* ---- run ---- */
-  var raf = 0, start = 0, visible = true;
+  var raf = 0, start = 0, resumeAt = 0, visible = true;
   function frame(now) {
-    if (!start) start = now;
+    if (!start) { start = now - resumeAt; resumeAt = 0; }
     render((now - start) % LOOP);
     raf = requestAnimationFrame(frame);
   }
@@ -423,7 +432,16 @@ footer p { margin: 0 0 6px; }
   function pause() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   window.addEventListener("resize", layout);
   layout();
-  if (reduce) { render(END); return; }
+  // choosing a step jumps the demo to it and plays on from there
+  [].forEach.call(stepEls, function (li, i) {
+    li.firstChild.addEventListener("click", function () {
+      picked = i;
+      if (reduce) { render(STEP_DONE[i]); return; }
+      render(STEP_AT[i]);
+      resumeAt = STEP_AT[i]; start = 0;
+    });
+  });
+  if (reduce) { picked = 3; render(END); return; }
   // ?t=1234 freezes the demo at that time
   var m = /[?&]t=(\d+)/.exec(location.search);
   if (m) { visible = false; render(+m[1]); return; }
