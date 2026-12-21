@@ -13,6 +13,7 @@
   --surface: #ffffff;
   --button: #1d1d1f;
   --button-text: #ffffff;
+  --module: rgba(0, 0, 0, 0.05);
   --text: #1d1d1f;
   --text-2: #6e6e73;
   --line: #d2d2d7;
@@ -35,6 +36,7 @@
     --surface: #161617;
     --button: #f5f5f7;
     --button-text: #1d1d1f;
+    --module: rgba(255, 255, 255, 0.06);
     --text: #f5f5f7;
     --text-2: #a1a1a6;
     --line: #38383a;
@@ -153,6 +155,8 @@ h2.sh { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+.card .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--module); display: grid; place-items: center; margin-bottom: 18px; }
+.card .ic svg { width: 22px; height: 22px; }
 .card h3 { font-size: 19px; letter-spacing: -0.02em; margin: 0 0 6px; }
 .card p { margin: 0; color: var(--text-2); font-size: 15px; }
 .card p + p { margin-top: 10px; }
@@ -238,12 +242,12 @@ footer p { margin: 0; }
     <h2 class="sh">What it does</h2>
     <p class="intro">Mouse Master asks each mouse what it can do and shows only those settings. There's no list of approved models.</p>
     <div class="grid">
-      <div class="card"><h3>Pointer and scroll</h3><p>DPI that the mouse confirms, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.</p></div>
-      <div class="card"><h3>Buttons and gestures</h3><p>Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture.</p></div>
-      <div class="card"><h3>Thumb wheel and haptics</h3><p>Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.</p></div>
-      <div class="card"><h3>Every connection</h3><p>Bluetooth, USB, and Logi Bolt or Unifying receivers. Settings come back after your Mac wakes and after the mouse turns off and on.</p></div>
-      <div class="card"><h3>Menu bar</h3><p>Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.</p></div>
-      <div class="card"><h3>Shortcuts and Spotlight</h3><p>Set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and read the battery. Each action can name a mouse or use the one selected in Mouse Master.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3v15.5l4.3-3.9 2.9 6.4 2.7-1.2-2.9-6.3h6L5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Pointer and scroll</h3><p>DPI that the mouse confirms, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Buttons and gestures</h3><p>Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h2.5l2-5 3 11 3-14 3 13 2-5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Thumb wheel and haptics</h3><p>Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5l11 9L12 21V3l5.5 4.5-11 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Every connection</h3><p>Bluetooth, USB, and Logi Bolt or Unifying receivers. Settings come back after your Mac wakes and after the mouse turns off and on.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8.5h19M13 8.5v6.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Menu bar</h3><p>Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.3 15.3 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Shortcuts and Spotlight</h3><p>Set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and read the battery. Each action can name a mouse or use the one selected in Mouse Master.</p></div>
     </div>
   </div>
 </section>
