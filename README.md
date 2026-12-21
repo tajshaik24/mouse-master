@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://tajshaik24.github.io/mouse-master/icon.png" width="128" alt="Mouse Master icon">
+  <img src="icon.png" width="112" alt="Mouse Master icon">
 </p>
 
 <h1 align="center">Mouse Master</h1>
@@ -40,11 +40,15 @@ Turn on "Automatically download and install updates in the future" in that windo
 
 ## Download
 
-**[Download Mouse Master for macOS](https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip)**
+<p align="center">
+  <img src="icon.png" width="96" alt="">
+</p>
 
-macOS 13 or later · Apple Silicon · Signed and notarized
+<p align="center"><b><a href="https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip">Download Mouse Master for macOS</a></b></p>
 
-Unzip it and move Mouse Master to Applications. On first launch, allow **Accessibility** and **Input Monitoring** in System Settings › Privacy & Security; button remapping and gestures need both. Coming from version 1.4.4 or earlier? Install this version by hand once, and macOS will ask for both permissions again.
+<p align="center">macOS 13 or later · Apple Silicon · Signed and notarized</p>
+
+<p align="center">Unzip it and move Mouse Master to Applications. On first launch, allow <b>Accessibility</b> and <b>Input Monitoring</b> in System Settings › Privacy &amp; Security; button remapping and gestures need both. Coming from version 1.4.4 or earlier? Install this version by hand once, and macOS will ask for both permissions again.</p>
 
 ## About this repo
 
