@@ -149,11 +149,11 @@ h2.sh { font-size: clamp(26px, 4vw, 34px); line-height: 1.15; letter-spacing: -0
 .models { list-style: none; padding: 0; margin: 14px 0 20px; max-width: 420px; font-weight: 500; }
 .models li { padding: 2px 0; }
 p.body-text { color: var(--text-2); margin: 0 0 14px; max-width: 40em; }
-ol.install { margin: 0; padding: 0; list-style: none; counter-reset: s; max-width: 40em; }
-ol.install li { counter-increment: s; position: relative; padding: 0 0 20px 44px; }
-ol.install li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-align: center; line-height: 28px; }
-ol.install b { display: block; }
-ol.install span { color: var(--text-2); }
+.download { text-align: center; }
+.download .icon { display: block; width: 96px; height: 96px; margin: 0 auto 18px; }
+.download h2.sh { margin-bottom: 28px; }
+.req { display: flex; justify-content: center; gap: 8px 28px; flex-wrap: wrap; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--text-2); }
+.download p.note { margin: 18px auto 0; max-width: 36em; font-size: 14px; color: var(--text-2); }
 footer { padding: 32px 0 48px; color: var(--text-2); font-size: 14px; border-top: 1px solid var(--line); }
 footer p { margin: 0 0 6px; }
 
@@ -173,7 +173,7 @@ footer p { margin: 0 0 6px; }
     <nav class="links">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#devices">Devices</a>
-      <a class="hide-sm" href="#install">Install</a>
+      <a class="hide-sm" href="#updates">Updates</a>
       <a class="hide-sm" href="https://github.com/tajshaik24/mouse-master">GitHub</a>
       <a class="btn small" href="https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip">Download</a>
     </nav>
@@ -245,23 +245,25 @@ footer p { margin: 0 0 6px; }
   </div>
 </section>
 
-<section id="install" class="alt">
-  <div class="wrap narrow">
-    <h2 class="sh">Install</h2>
-    <ol class="install">
-      <li><b>Download MouseMaster.zip</b><span><a href="https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip">Download the latest release</a>. It needs macOS 13 or later on Apple Silicon.</span></li>
-      <li><b>Move it to Applications</b><span>Unzip it and drag MouseMaster.app to your Applications folder. The app is signed with Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.</span></li>
-      <li><b>Grant two permissions</b><span>On first launch, allow Accessibility and Input Monitoring in System Settings › Privacy &amp; Security. Button remapping and gestures need both.</span></li>
-    </ol>
-    <p class="body-text">Coming from version 1.4.4 or earlier? Those versions can't update themselves. Install the latest release as above. macOS asks for both permissions again because the signing changed.</p>
-  </div>
-</section>
-
-<section id="updates">
+<section id="updates" class="alt">
   <div class="wrap narrow">
     <h2 class="sh">Updates</h2>
     <p class="body-text">Mouse Master updates itself. Choose Check for Updates… in the menu-bar menu or the MouseMaster app menu. It also checks once a day and shows an update window when a new version is out.</p>
     <p class="body-text">Turn on “Automatically download and install updates in the future” in that window, and updates download in the background and install when you quit Mouse Master. Each update is checked against GitHub's checksum and must be signed by the same developer as your installed copy, so your permissions carry over.</p>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap narrow">
+    <img class="icon" src="icon.png" alt="" width="96" height="96">
+    <h2 class="sh">Download Mouse Master</h2>
+    <a class="btn" href="https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip">Download for macOS</a>
+    <ul class="req">
+      <li>macOS 13 or later</li>
+      <li>Apple Silicon</li>
+      <li>Signed and notarized</li>
+    </ul>
+    <p class="note">Unzip it and move Mouse Master to Applications. On first launch, allow Accessibility and Input Monitoring in System Settings › Privacy &amp; Security; button remapping and gestures need both. Coming from version 1.4.4 or earlier? Install this version by hand once, and macOS will ask for both permissions again.</p>
   </div>
 </section>
 </main>
