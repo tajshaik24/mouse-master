@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse Master – configure Logitech mice on macOS</title>
+<meta name="description" content="Mouse Master is a native macOS app for configuring Logitech mice: DPI, SmartShift, button remapping, gestures, thumb wheel and haptics. No Logi Options+ required.">
+<link rel="icon" href="icon.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0a6fd8;
+  --accent-text: #0a6fd8;
+  --on-accent: #ffffff;
+  --win: #ffffff;
+  --win-side: #ececec;
+  --win-line: #d9d9d9;
+  --win-text: #1d1d1f;
+  --win-text-2: #6e6e73;
+  --ctrl: #ffffff;
+  --ctrl-line: #c9c9ce;
+  --ok: #1f8a3b;
+  --shadow: 0 18px 50px rgba(0,0,0,.18), 0 0 0 .5px rgba(0,0,0,.25);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-alt: #161618;
+    --text: #f5f5f7;
+    --text-2: #a1a1a6;
+    --line: #38383a;
+    --accent: #0a6fd8;
+    --accent-text: #5aaaff;
+    --win: #1e1e20;
+    --win-side: #2a2a2c;
+    --win-line: #3a3a3c;
+    --win-text: #f5f5f7;
+    --win-text-2: #98989d;
+    --ctrl: #3a3a3c;
+    --ctrl-line: #505054;
+    --ok: #32d74b;
+    --shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 0 .5px rgba(255,255,255,.18);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-text); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 720px; }
+
+header.top { padding: 18px 0; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: var(--text); text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+.btn {
+  display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+  font-weight: 600; font-size: 17px; padding: 11px 22px; border-radius: 10px;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.btn.small { font-size: 15px; padding: 7px 14px; border-radius: 8px; }
+
+.hero { padding-top: 56px; padding-bottom: 40px; text-align: center; }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 auto 16px; max-width: 20ch; font-weight: 700; }
+.hero p.lead { font-size: clamp(18px, 2.4vw, 21px); color: var(--text-2); margin: 0 auto 28px; max-width: 34em; }
+.hero .meta { margin: 14px 0 0; font-size: 14px; color: var(--text-2); }
+
+/* Demo */
+.demo { padding-top: 8px; padding-bottom: 24px; }
+.stage { position: relative; width: 100%; max-width: 780px; margin: 0 auto; height: 500px; }
+.win {
+  position: absolute; left: 0; top: 0; width: 780px; height: 500px; transform-origin: 0 0;
+  background: var(--win); color: var(--win-text); border-radius: 12px; box-shadow: var(--shadow);
+  overflow: hidden; font-size: 13px; line-height: 1.35; display: flex; flex-direction: column;
+  user-select: none; -webkit-user-select: none;
+}
+.titlebar { height: 38px; flex: none; display: flex; align-items: center; padding: 0 14px; gap: 8px; border-bottom: 1px solid var(--win-line); position: relative; }
+.titlebar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.titlebar i:nth-child(1) { background: #ff5f57; } .titlebar i:nth-child(2) { background: #febc2e; } .titlebar i:nth-child(3) { background: #28c840; }
+.titlebar b { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 13px; pointer-events: none; }
+.body { flex: 1; display: flex; min-height: 0; }
+.side { width: 200px; flex: none; background: var(--win-side); border-right: 1px solid var(--win-line); padding: 10px 8px; }
+.side h4 { margin: 4px 8px 6px; font-size: 11px; font-weight: 600; color: var(--win-text-2); }
+.row { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 7px; }
+.row.sel { background: var(--accent); color: #fff; }
+.row.sel small { color: rgba(255,255,255,.8); }
+.row svg { flex: none; width: 22px; height: 22px; }
+.row span { display: block; font-weight: 500; }
+.row small { display: block; font-size: 11px; color: var(--win-text-2); }
+.main { position: relative; flex: 1; min-width: 0; }
+.pane { position: absolute; inset: 0; padding: 18px 24px; }
+.pane h2 { margin: 0; font-size: 19px; line-height: 1.2; }
+.pane .sub { color: var(--win-text-2); font-size: 12px; margin-bottom: 12px; }
+.sec { padding: 11px 0; border-top: 1px solid var(--win-line); }
+.sec:first-of-type { border-top: 0; }
+.sec h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.line { display: flex; align-items: center; gap: 14px; }
+.readout { width: 78px; flex: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.readout small { font-weight: 400; color: var(--win-text-2); font-size: 11px; }
+.track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--ctrl-line); }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+.knob { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35), 0 0 0 .5px rgba(0,0,0,.2); }
+.status { height: 18px; margin: 6px 0 0 92px; font-size: 12px; color: var(--ok); display: flex; align-items: center; gap: 5px; opacity: 0; }
+.status svg { width: 13px; height: 13px; }
+.seg { position: relative; display: inline-flex; background: var(--ctrl); border: 1px solid var(--ctrl-line); border-radius: 8px; padding: 2px; }
+.seg .thumb { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 6px; background: var(--accent); }
+.seg span { position: relative; z-index: 1; padding: 4px 16px; font-weight: 500; border-radius: 6px; white-space: nowrap; }
+.seg span.on { color: #fff; }
+.modenote { margin: 8px 0 0; color: var(--win-text-2); font-size: 12px; min-height: 17px; }
+.map { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.popup { position: relative; }
+.pbtn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 170px; padding: 3px 8px 3px 10px; background: var(--ctrl); border: 1px solid var(--ctrl-line); border-radius: 6px; font-weight: 500; }
+.pbtn svg { width: 9px; height: 12px; color: var(--win-text-2); }
+.menu { position: absolute; left: 0; top: 28px; width: 170px; z-index: 5; padding: 4px; border-radius: 8px; background: var(--win); box-shadow: 0 8px 24px rgba(0,0,0,.28), 0 0 0 .5px rgba(128,128,128,.5); opacity: 0; transform-origin: 20px 0; pointer-events: none; }
+.menu div { padding: 3px 10px; border-radius: 4px; }
+.menu div.hov { background: var(--accent); color: #fff; }
+.cursor { position: absolute; left: 0; top: 0; width: 22px; height: 28px; z-index: 20; pointer-events: none; will-change: transform; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.4)); }
+
+.steps { list-style: none; margin: 20px auto 0; padding: 0; max-width: 780px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.steps li { border-top: 2px solid var(--line); padding-top: 8px; font-size: 14px; color: var(--text-2); line-height: 1.35; }
+.steps li.on { border-top-color: var(--accent); color: var(--text); }
+
+section { padding: 56px 0; }
+section.alt { background: var(--bg-alt); }
+h2.sh { font-size: clamp(26px, 4vw, 34px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 24px; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; list-style: none; padding: 0; margin: 0; }
+.feat li { padding: 18px 0; border-top: 1px solid var(--line); }
+.feat h3 { margin: 0 0 4px; font-size: 18px; }
+.feat p { margin: 0; color: var(--text-2); font-size: 16px; }
+.models { list-style: none; padding: 0; margin: 14px 0 20px; max-width: 420px; font-weight: 500; }
+.models li { padding: 2px 0; }
+p.body-text { color: var(--text-2); margin: 0 0 14px; max-width: 40em; }
+ol.install { margin: 0; padding: 0; list-style: none; counter-reset: s; max-width: 40em; }
+ol.install li { counter-increment: s; position: relative; padding: 0 0 20px 44px; }
+ol.install li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-align: center; line-height: 28px; }
+ol.install b { display: block; }
+ol.install span { color: var(--text-2); }
+footer { padding: 32px 0 48px; color: var(--text-2); font-size: 14px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 720px) {
+  .feat { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .hero { padding-top: 32px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt="" width="32" height="32">Mouse Master</a>
+    <a class="btn small" href="https://github.com/tajshaik24/mouse-master-releases/releases/latest/download/MouseMaster.zip">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Configure your Logitech mouse from a native Mac app</h1>
+  <p class="lead">Mouse Master talks to your mouse directly over HID++ 2.0. Set DPI, SmartShift and buttons without Logi Options+. It uses under 50&nbsp;MB of memory and launches in under a second.</p>
+  <a class="btn" href="https://github.com/tajshaik24/mouse-master-releases/releases/latest/download/MouseMaster.zip">Download for macOS</a>
+  <p class="meta">Requires macOS 13 or later on Apple Silicon. Signed and notarized.</p>
+</div>
+
+<div class="wrap demo" aria-label="Animated demo of the Mouse Master window">
+  <div class="stage" id="stage">
+    <div class="win" id="win" aria-hidden="true">
+      <div class="titlebar"><i></i><i></i><i></i><b>Mouse Master</b></div>
+      <div class="body">
+        <div class="side">
+          <h4>Mice</h4>
+          <div class="row sel" id="rowA">
+            <svg viewBox="0 0 22 22"><path d="M11 2c-3 0-5 2.2-5 5.5v7C6 18 8 20 11 20s5-2 5-5.5v-7C16 4.2 14 2 11 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 2v6" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div><span>MX Anywhere 3S</span><small>Bluetooth</small></div>
+          </div>
+          <div class="row" id="rowB">
+            <svg viewBox="0 0 22 22"><path d="M11 2c-3 0-5 2.2-5 5.5v7C6 18 8 20 11 20s5-2 5-5.5v-7C16 4.2 14 2 11 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 2v6" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div><span>MX Master 4</span><small>Logi Bolt</small></div>
+          </div>
+        </div>
+        <div class="main" id="main"></div>
+      </div>
+      <svg class="cursor" id="cursor" viewBox="0 0 22 28"><path d="M3 2v20l5.2-4.8 3.4 7.6 3.3-1.5-3.4-7.4H19L3 2Z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <ol class="steps" id="steps">
+    <li>Pick a mouse in the sidebar.</li>
+    <li>Drag DPI. The mouse reports the value back.</li>
+    <li>Switch the wheel between Ratchet, SmartShift and Free Spin.</li>
+    <li>Remap the Forward button to Mission Control.</li>
+  </ol>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 class="sh">What it does</h2>
+    <ul class="feat">
+      <li><h3>Shows what your mouse supports</h3><p>There is no model allowlist. Mouse Master reads each device's HID++ feature table and shows only the panels it reports: DPI, SmartShift, haptics, thumb wheel and extra buttons.</p></li>
+      <li><h3>Pointer and scroll</h3><p>DPI with feedback from the device, SmartShift ratchet and free-spin threshold, HiRes smooth scrolling, and natural or standard scroll direction.</p></li>
+      <li><h3>Button remapping and gestures</h3><p>Remap forward, back, middle, top, thumb and Mode Shift to Mission Control, App Exposé, desktop switching and more. Any remappable button can also run hold-and-swipe directional gestures.</p></li>
+      <li><h3>Thumb wheel and haptics</h3><p>Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.</p></li>
+      <li><h3>Bluetooth, Logi Bolt, Unifying and USB</h3><p>Settings are applied again after your Mac wakes and after the mouse power-cycles. Non-Logitech HID mice still get basic remapping and gestures.</p></li>
+      <li><h3>Menu bar</h3><p>Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2 class="sh">Supported devices</h2>
+    <p class="body-text">Any Logitech HID++ 2.0 mouse, trackball or trackpad. Keyboards, webcams and other non-pointing devices are ignored. These models also get their own labeled button diagram:</p>
+    <ul class="models">
+      <li>MX Master 4</li><li>MX Master 3S</li><li>MX Master 3</li><li>MX Anywhere 3S</li><li>MX Anywhere 3</li>
+    </ul>
+    <p class="body-text">Other mice get a generic silhouette. A non-Logitech HID mouse gets forward, back and middle remapping and directional gestures. It appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of the list. DPI, haptics, SmartShift and the thumb wheel need HID++ 2.0.</p>
+    <p class="body-text">Connects over Bluetooth, Logi Bolt, Unifying receivers or USB.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap narrow">
+    <h2 class="sh">Install</h2>
+    <ol class="install">
+      <li><b>Download MouseMaster.zip</b><span><a href="https://github.com/tajshaik24/mouse-master-releases/releases/latest/download/MouseMaster.zip">Download the latest release</a>. It needs macOS 13 or later on Apple Silicon.</span></li>
+      <li><b>Move it to Applications</b><span>Unzip it and drag MouseMaster.app to your Applications folder. The app is signed with Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.</span></li>
+      <li><b>Grant two permissions</b><span>On first launch, allow Accessibility and Input Monitoring in System Settings › Privacy &amp; Security. Button remapping and gestures need both.</span></li>
+    </ol>
+    <p class="body-text">Coming from version 1.4.4 or earlier? Those versions can't update themselves. Install the latest release as above. macOS asks for both permissions again because the signing changed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2 class="sh">Updates</h2>
+    <p class="body-text">Mouse Master updates itself. Choose Check for Updates… in the menu-bar menu or the MouseMaster app menu. It also checks once a day and shows an update window when a new version is out.</p>
+    <p class="body-text">Turn on “Automatically download and install updates in the future” in that window, and updates download in the background and install when you quit Mouse Master. Each update is checked against GitHub's checksum and must be signed by the same developer as your installed copy, so your permissions carry over.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mouse Master is an unofficial third-party app. It is not affiliated with or endorsed by Logitech.</p>
+    <p>Copyright 2026 Taj Shaik. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var W = 780, H = 500, LOOP = 15000, END = 13400;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- math helpers ---- */
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function ease(k) { k = clamp(k, 0, 1); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+  // Step response of a damped spring from 0 to 1; t in seconds.
+  function spring(t, stiffness, damping) {
+    if (t <= 0) return 0;
+    var w = Math.sqrt(stiffness), z = damping / (2 * w);
+    if (z < 1) {
+      var wd = w * Math.sqrt(1 - z * z);
+      return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+    }
+    return 1 - Math.exp(-w * t) * (1 + w * t);
+  }
+
+  /* ---- build panes ---- */
+  var main = document.getElementById("main");
+  var CHECK = '<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="currentColor"/><path d="M4 7.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function pane(id, name, conn, dpi) {
+    var p = document.createElement("div");
+    p.className = "pane"; p.id = "pane" + id;
+    p.innerHTML =
+      '<h2>' + name + '</h2><div class="sub">' + conn + '</div>' +
+      '<div class="sec"><h3>Pointer speed</h3><div class="line"><div class="readout"><span class="dpi">' + dpi + '</span> <small>DPI</small></div>' +
+      '<div class="track"><div class="fill"></div><div class="knob"></div></div></div>' +
+      '<div class="status">' + CHECK + '<span class="stxt"></span></div></div>' +
+      '<div class="sec"><h3>Scroll wheel</h3><div class="seg"><div class="thumb"></div><span>Ratchet</span><span>SmartShift</span><span>Free Spin</span></div><p class="modenote"></p></div>' +
+      '<div class="sec"><h3>Buttons</h3>' +
+      '<div class="map"><span>Forward</span><div class="popup"><div class="pbtn"><span class="plabel">Default</span><svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<div class="menu"><div>Default</div><div>Mission Control</div><div>App Exposé</div><div>Next Desktop</div><div>Previous Desktop</div></div></div></div>' +
+      '<div class="map"><span>Back</span><div class="pbtn"><span>Default</span><svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>' +
+      '<div class="map"><span>Middle</span><div class="pbtn"><span>Default</span><svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>';
+    main.appendChild(p);
+    var q = function (s) { return p.querySelector(s); };
+    return { el: p, dpi: q(".dpi"), track: q(".track"), fill: q(".fill"), knob: q(".knob"), status: q(".status"), stxt: q(".stxt"),
+      seg: q(".seg"), thumb: q(".thumb"), segs: p.querySelectorAll(".seg span"), note: q(".modenote"),
+      plabel: q(".plabel"), menu: q(".menu"), items: p.querySelectorAll(".menu div"), pbtn: q(".popup .pbtn") };
+  }
+  var A = pane("A", "MX Anywhere 3S", "Bluetooth", 800);
+  var B = pane("B", "MX Master 4", "Logi Bolt", 1000);
+
+  var DMIN = 400, DMAX = 4000;
+  function frac(v) { return (v - DMIN) / (DMAX - DMIN); }
+  var NOTES = ["Wheel clicks from notch to notch.", "Wheel switches to free spin when you flick it.", "Wheel spins without notches."];
+
+  /* ---- layout-dependent geometry (window coordinates) ---- */
+  var win = document.getElementById("win"), stage = document.getElementById("stage");
+  var rowA = document.getElementById("rowA"), rowB = document.getElementById("rowB");
+  var cursor = document.getElementById("cursor");
+  var scale = 1, segPos = [], thumbX = [], KF = [];
+  function rel(el) {
+    var a = el.getBoundingClientRect(), b = win.getBoundingClientRect();
+    return { x: (a.left - b.left) / scale, y: (a.top - b.top) / scale, w: a.width / scale, h: a.height / scale };
+  }
+  function layout() {
+    scale = Math.min(1, stage.clientWidth / W);
+    win.style.transform = "scale(" + scale + ")";
+    stage.style.height = (H * scale) + "px";
+    var base = rel(B.seg);
+    segPos = [].map.call(B.segs, function (s) { var o = rel(s); return { x: o.x - base.x, w: o.w, cx: o.x + o.w / 2, cy: o.y + o.h / 2 }; });
+    var a0 = rel(A.segs[0]), ab = rel(A.seg);
+    A.thumb.style.width = a0.w + "px"; A.thumb.style.transform = "translateX(" + (a0.x - ab.x) + "px)";
+    A.segs[0].className = "on";
+    var tr = rel(B.track);
+    function kx(v) { return tr.x + frac(v) * tr.w; }
+    var ky = tr.y + tr.h / 2;
+    var rb = rel(rowB), pb = rel(B.pbtn);
+    var mi = rel(B.items[1]);
+    KF = [
+      [0, 690, 120], [800, 690, 120], [1600, rb.x + 90, rb.y + rb.h / 2], [1900, rb.x + 90, rb.y + rb.h / 2],
+      [2800, kx(1000), ky], [3100, kx(1000), ky], [4900, kx(2400), ky], [5300, kx(2400), ky],
+      [6200, segPos[2].cx - 8, segPos[2].cy], [6600, segPos[2].cx - 8, segPos[2].cy],
+      [7600, segPos[1].cx, segPos[1].cy], [8000, segPos[1].cx, segPos[1].cy],
+      [9200, pb.x + 60, pb.y + pb.h / 2], [9700, pb.x + 60, pb.y + pb.h / 2],
+      [10700, mi.x + 70, mi.y + mi.h / 2], [11100, mi.x + 70, mi.y + mi.h / 2],
+      [12200, 520, 440], [LOOP, 520, 440]
+    ];
+    render(cur);
+  }
+  function cursorAt(t) {
+    for (var i = 1; i < KF.length; i++) {
+      if (t <= KF[i][0]) {
+        var a = KF[i - 1], b = KF[i], k = ease((t - a[0]) / (b[0] - a[0]));
+        return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+      }
+    }
+    var l = KF[KF.length - 1]; return [l[1], l[2]];
+  }
+
+  /* ---- scene state as a pure function of time (ms) ---- */
+  var T_SEL = 1700, T_DRAG0 = 3100, T_DRAG1 = 4900, T_FREE = 6600, T_SMART = 8000, T_MENU = 9700, T_PICK = 11100;
+  var stepEls = document.querySelectorAll("#steps li");
+  var cur = 0;
+  function fmt(v) { return String(Math.round(v / 50) * 50); }
+  function segState(t) {
+    // returns [fromIndex, toIndex, spring progress]
+    if (t < T_FREE) return [0, 0, 1];
+    if (t < T_SMART) return [0, 2, spring((t - T_FREE) / 1000, 260, 22)];
+    return [2, 1, spring((t - T_SMART) / 1000, 260, 22)];
+  }
+  function render(t) {
+    cur = t;
+    var fadeIn = reduce ? 1 : clamp(t / 350, 0, 1), fadeOut = reduce ? 1 : clamp((LOOP - t) / 350, 0, 1);
+    win.style.opacity = Math.min(fadeIn, fadeOut);
+
+    // mouse selection and pane crossfade
+    var sel = t >= T_SEL;
+    rowA.classList.toggle("sel", !sel); rowB.classList.toggle("sel", sel);
+    var sp = spring((t - T_SEL) / 1000, 200, 24);
+    A.el.style.opacity = sel ? clamp(1 - (t - T_SEL) / 160, 0, 1) : 1;
+    B.el.style.opacity = sel ? clamp((t - T_SEL - 60) / 240, 0, 1) : 0;
+    B.el.style.transform = "translateY(" + ((1 - sp) * 8) + "px)";
+    A.fill.style.width = (frac(800) * 100) + "%"; A.knob.style.left = (frac(800) * 100) + "%";
+
+    // DPI
+    var v = t < T_DRAG0 ? 1000 : t < T_DRAG1 ? lerp(1000, 2400, ease((t - T_DRAG0) / (T_DRAG1 - T_DRAG0))) : 2400;
+    var dragging = t >= 3000 && t < 5000;
+    B.dpi.textContent = fmt(v);
+    B.fill.style.width = (frac(v) * 100) + "%"; B.knob.style.left = (frac(v) * 100) + "%";
+    B.knob.style.transform = dragging ? "scale(1.12)" : "none";
+    B.stxt.textContent = "Mouse confirmed " + fmt(2400) + " DPI";
+    B.status.style.opacity = clamp((t - 5300) / 250, 0, 1);
+
+    // scroll mode
+    var ss = segState(t), pos = lerp(segPos[ss[0]] ? segPos[ss[0]].x : 0, segPos[ss[1]] ? segPos[ss[1]].x : 0, ss[2]);
+    var wd = lerp(segPos[ss[0]].w, segPos[ss[1]].w, ss[2]);
+    B.thumb.style.transform = "translateX(" + pos + "px)"; B.thumb.style.width = wd + "px";
+    var mode = t < T_FREE ? 0 : t < T_SMART ? 2 : 1;
+    for (var i = 0; i < 3; i++) B.segs[i].className = i === (ss[2] > .3 ? ss[1] : ss[0]) ? "on" : "";
+    B.note.textContent = NOTES[mode];
+
+    // menu
+    var mo = spring((t - T_MENU) / 1000, 400, 28);
+    var open = t >= T_MENU && t < T_PICK + 160;
+    var mop = !open ? 0 : t < T_PICK ? clamp(mo, 0, 1) : clamp(1 - (t - T_PICK) / 160, 0, 1);
+    B.menu.style.opacity = mop;
+    B.menu.style.transform = "scale(" + lerp(.96, 1, clamp(mo, 0, 1)) + ")";
+    for (var j = 0; j < B.items.length; j++) B.items[j].className = (j === 1 && t >= 10700 && t < T_PICK + 160) ? "hov" : "";
+    B.plabel.textContent = t >= T_PICK ? "Mission Control" : "Default";
+
+    // cursor
+    var c = cursorAt(t);
+    var press = (t > 1650 && t < 1800) || (t > 3000 && t < 5000) || (t > 6550 && t < 6700) || (t > 7950 && t < 8100) || (t > 9650 && t < 9800) || (t > 11050 && t < 11200);
+    cursor.style.transform = "translate(" + (c[0] - 3) + "px," + (c[1] - 2) + "px) scale(" + (press ? .9 : 1) + ")";
+    cursor.style.opacity = reduce ? 0 : 1;
+
+    // step list
+    var s = t < 2200 ? 0 : t < 5800 ? 1 : t < 8800 ? 2 : 3;
+    for (var k = 0; k < stepEls.length; k++) stepEls[k].className = (!reduce && k === s) ? "on" : "";
+  }
+
+  /* ---- run ---- */
+  var raf = 0, start = 0, visible = true;
+  function frame(now) {
+    if (!start) start = now;
+    render((now - start) % LOOP);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() { if (!raf && !reduce && visible && !document.hidden) { start = 0; raf = requestAnimationFrame(frame); } }
+  function pause() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  window.addEventListener("resize", layout);
+  layout();
+  if (reduce) { render(END); return; }
+  // ?t=1234 freezes the demo at that time
+  var m = /[?&]t=(\d+)/.exec(location.search);
+  if (m) { visible = false; render(+m[1]); return; }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? play() : pause(); }).observe(stage);
+  }
+  document.addEventListener("visibilitychange", function () { document.hidden ? pause() : play(); });
+  play();
+})();
+</script>
+</body>
+</html>
