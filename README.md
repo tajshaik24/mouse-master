@@ -10,6 +10,13 @@
 
 Mouse Master talks to your mouse directly over HID++ 2.0. Set DPI, SmartShift and buttons without Logi Options+. It uses under 50 MB of memory and launches in under a second.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="demo-dark.gif">
+    <img src="demo-light.gif" width="828" alt="Mouse Master's window: picking a mouse in the sidebar, dragging DPI to 2400 and the mouse confirming it, switching the scroll wheel to Free Spin and then SmartShift, and remapping the Forward button to Mission Control.">
+  </picture>
+</p>
+
 ## What it does
 
 - **Shows what your mouse supports.** There is no model allowlist. Mouse Master reads each device's HID++ feature table and shows only the panels it reports: DPI, SmartShift, haptics, thumb wheel and extra buttons.
