@@ -4,11 +4,11 @@
 
 <h1 align="center">Mouse Master</h1>
 
-<p align="center">Configure your Logitech mouse from a native Mac app.</p>
+<p align="center">Configure your mouse from a native Mac app.</p>
 
 <p align="center"><a href="https://tajshaik24.github.io/mouse-master/">Website</a> · <a href="https://github.com/tajshaik24/mouse-master/releases/latest">Download the latest release</a></p>
 
-Mouse Master talks to your mouse directly over HID++ 2.0. Set DPI, SmartShift and buttons without Logi Options+. It uses under 50 MB of memory and launches in under a second.
+DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in an app that uses under 50 MB of memory and opens in under a second.
 
 <p align="center">
   <picture>
@@ -19,17 +19,20 @@ Mouse Master talks to your mouse directly over HID++ 2.0. Set DPI, SmartShift an
 
 ## What it does
 
-- **Shows what your mouse supports.** There is no model allowlist. Mouse Master reads each device's HID++ feature table and shows only the panels it reports: DPI, SmartShift, haptics, thumb wheel and extra buttons.
-- **Pointer and scroll.** DPI with feedback from the device, SmartShift ratchet and free-spin threshold, HiRes smooth scrolling, and natural or standard scroll direction.
-- **Button remapping and gestures.** Remap forward, back, middle, top, thumb and Mode Shift to Mission Control, App Exposé, desktop switching and more. Any remappable button can also run hold-and-swipe directional gestures.
+Mouse Master asks each mouse what it can do and shows only those settings. There's no list of approved models.
+
+- **Pointer and scroll.** DPI that the mouse confirms, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.
+- **Buttons and gestures.** Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture.
 - **Thumb wheel and haptics.** Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.
-- **Bluetooth, Logi Bolt, Unifying and USB.** Settings are applied again after your Mac wakes and after the mouse power-cycles. Non-Logitech HID mice still get basic remapping and gestures.
+- **Every connection.** Bluetooth, USB, and Logi Bolt or Unifying receivers. Settings come back after your Mac wakes and after the mouse turns off and on.
 - **Menu bar.** Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.
-- **Shortcuts and Spotlight.** Actions to set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and to read the battery. Run them from Spotlight or use them in your own shortcuts. Each one can name a mouse or use the one selected in Mouse Master.
+- **Shortcuts and Spotlight.** Set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and read the battery. Each action can name a mouse or use the one selected in Mouse Master.
 
-## Supported devices
+## Supported mice
 
-Any Logitech HID++ 2.0 mouse, trackball or trackpad. Keyboards, webcams and other non-pointing devices are ignored. These models also get their own labeled button diagram:
+Logitech mice get every setting they report. Any other mouse gets button remapping, gestures and pointer speed.
+
+**Logitech mice.** Any HID++ 2.0 mouse, trackball or trackpad. DPI, SmartShift, haptics and the thumb wheel need HID++ 2.0. These models also get a labeled diagram of their buttons:
 
 - MX Master 4
 - MX Master 3S
@@ -37,7 +40,7 @@ Any Logitech HID++ 2.0 mouse, trackball or trackpad. Keyboards, webcams and othe
 - MX Anywhere 3S
 - MX Anywhere 3
 
-Other mice get a generic silhouette. A non-Logitech HID mouse gets forward, back and middle remapping and directional gestures. It appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of the list. DPI, haptics, SmartShift and the thumb wheel need HID++ 2.0.
+**Other mice.** Back, forward and middle button remapping, gestures and pointer speed. A mouse appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of it.
 
 ## Updates
 
