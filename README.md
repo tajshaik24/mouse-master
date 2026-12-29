@@ -31,7 +31,7 @@ Mouse Master asks each mouse what it can do and shows only those settings. There
 
 ## Supported mice
 
-Logitech mice get every setting they report. Any other mouse gets button remapping, gestures and pointer speed.
+Logitech mice get every setting they report. Any other mouse gets button remapping, gestures and pointer speed, and settings for its tilt or side wheel if it has one.
 
 **Logitech mice.** Any HID++ 2.0 mouse, trackball or trackpad. DPI, SmartShift, haptics and the thumb wheel need HID++ 2.0. These models also get a labeled diagram of their buttons:
 
@@ -41,7 +41,7 @@ Logitech mice get every setting they report. Any other mouse gets button remappi
 - MX Anywhere 3S
 - MX Anywhere 3
 
-**Other mice.** Back, forward and middle button remapping, gestures and pointer speed. A mouse appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of it.
+**Other mice.** Back, forward and middle button remapping, gestures and pointer speed. Settings for a tilt or side wheel appear after you first scroll sideways with it. A mouse appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of it.
 
 ## Updates
 
