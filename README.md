@@ -8,12 +8,12 @@
 
 <p align="center"><a href="https://tajshaik24.github.io/mouse-master/">Website</a> · <a href="https://github.com/tajshaik24/mouse-master/releases/latest">Download the latest release</a></p>
 
-DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in an app that uses under 50 MB of memory and opens in under a second.
+DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in a small native app that stays out of the way.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="demo-dark.gif">
-    <img src="demo-light.gif" width="828" alt="Mouse Master's window: picking a mouse in the sidebar, dragging DPI to 2400 and the mouse confirming it, switching the scroll wheel to Free Spin and then SmartShift, and remapping the Forward button to Mission Control.">
+    <img src="demo-light.gif" width="828" alt="Mouse Master's window: picking a mouse in the sidebar, dragging the sensitivity slider to 4000 DPI, setting the scroll wheel to Free Spin and then turning on SmartShift, and remapping the Forward button to Mission Control on the Buttons tab.">
   </picture>
 </p>
 
@@ -21,9 +21,10 @@ DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in an ap
 
 Mouse Master asks each mouse what it can do and shows only those settings. There's no list of approved models.
 
-- **Pointer and scroll.** DPI that the mouse confirms, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.
+- **Pointer and scroll.** DPI across the mouse's full range, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.
 - **Buttons and gestures.** Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture. A button or swipe can also press a keyboard shortcut, or run a macro of several shortcuts with a set wait between them.
-- **Thumb wheel and haptics.** Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.
+- **Thumb wheel and haptics.** Read directly from recent Logitech mice for finer, steadier sideways scrolling, with its own speed. The wheel can also zoom, change the volume or brightness, switch tabs or desktops, and do something else while you hold a key. Set how strong haptics are and choose from up to 16 vibrations.
+- **Backup.** Save a mouse's settings to a file. Before you restore one, you see what it holds and any keys it would press, and you can undo it afterward.
 - **Every connection.** Bluetooth, USB, and Logi Bolt or Unifying receivers. Settings come back after your Mac wakes and after the mouse turns off and on.
 - **Menu bar.** Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.
 - **Shortcuts and Spotlight.** Set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and read the battery. Each action can name a mouse or use the one selected in Mouse Master.
@@ -33,7 +34,7 @@ Mouse Master asks each mouse what it can do and shows only those settings. There
 
 Logitech mice get every setting they report. Any other mouse gets button remapping, gestures and pointer speed, and settings for its tilt or side wheel if it has one.
 
-**Logitech mice.** Any HID++ 2.0 mouse, trackball or trackpad. DPI, SmartShift, haptics and the thumb wheel need HID++ 2.0. These models also get a labeled diagram of their buttons:
+**Logitech mice.** Any HID++ 2.0 mouse, trackball or trackpad. DPI, SmartShift and haptics need HID++ 2.0. These models also get a labeled diagram of their buttons:
 
 - MX Master 4
 - MX Master 3S
