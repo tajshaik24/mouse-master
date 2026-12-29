@@ -22,11 +22,12 @@ DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in an ap
 Mouse Master asks each mouse what it can do and shows only those settings. There's no list of approved models.
 
 - **Pointer and scroll.** DPI that the mouse confirms, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.
-- **Buttons and gestures.** Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture.
+- **Buttons and gestures.** Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture. A button or swipe can also press a keyboard shortcut, or run a macro of several shortcuts with a set wait between them.
 - **Thumb wheel and haptics.** Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.
 - **Every connection.** Bluetooth, USB, and Logi Bolt or Unifying receivers. Settings come back after your Mac wakes and after the mouse turns off and on.
 - **Menu bar.** Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.
 - **Shortcuts and Spotlight.** Set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and read the battery. Each action can name a mouse or use the one selected in Mouse Master.
+- **AI agents.** Let Claude Code, Claude Desktop or another MCP app change your mouse settings. It's off until you turn it on, and any shortcut or macro an agent sets waits for you to allow it.
 
 ## Supported mice
 
