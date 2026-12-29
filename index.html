@@ -27,7 +27,8 @@
   --win-text-2: #6e6e73;
   --ctrl: #ffffff;
   --ctrl-line: #c9c9ce;
-  --ok: #1f8a3b;
+  --group: rgba(0,0,0,.04);
+  --tab: rgba(0,0,0,.09);
   --shadow: 0 18px 50px rgba(0,0,0,.18), 0 0 0 .5px rgba(0,0,0,.25);
 }
 @media (prefers-color-scheme: dark) {
@@ -47,9 +48,10 @@
     --win-line: #3a3a3c;
     --win-text: #f5f5f7;
     --win-text-2: #98989d;
-    --ctrl: #3a3a3c;
+    --ctrl: #636366;
     --ctrl-line: #505054;
-    --ok: #32d74b;
+    --group: rgba(255,255,255,.06);
+    --tab: rgba(255,255,255,.14);
     --shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 0 .5px rgba(255,255,255,.18);
   }
 }
@@ -99,13 +101,11 @@ section { scroll-margin-top: 48px; }
   overflow: hidden; font-size: 13px; line-height: 1.35; display: flex; flex-direction: column;
   user-select: none; -webkit-user-select: none;
 }
-.titlebar { height: 38px; flex: none; display: flex; align-items: center; padding: 0 14px; gap: 8px; border-bottom: 1px solid var(--win-line); position: relative; }
-.titlebar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-.titlebar i:nth-child(1) { background: #ff5f57; } .titlebar i:nth-child(2) { background: #febc2e; } .titlebar i:nth-child(3) { background: #28c840; }
-.titlebar b { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 13px; pointer-events: none; }
 .body { flex: 1; display: flex; min-height: 0; }
-.side { width: 200px; flex: none; background: var(--win-side); border-right: 1px solid var(--win-line); padding: 10px 8px; }
-.side h4 { margin: 4px 8px 6px; font-size: 11px; font-weight: 600; color: var(--win-text-2); }
+.side { width: 180px; flex: none; background: var(--win-side); border-right: 1px solid var(--win-line); padding: 0 8px; }
+.lights { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
 .row { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 7px; }
 .row.sel { background: var(--accent); color: #fff; }
 .row.sel small { color: rgba(255,255,255,.8); }
@@ -113,30 +113,46 @@ section { scroll-margin-top: 48px; }
 .row span { display: block; font-weight: 500; }
 .row small { display: block; font-size: 11px; color: var(--win-text-2); }
 .main { position: relative; flex: 1; min-width: 0; }
-.pane { position: absolute; inset: 0; padding: 18px 24px; }
-.pane h2 { margin: 0; font-size: 19px; line-height: 1.2; }
-.pane .sub { color: var(--win-text-2); font-size: 12px; margin-bottom: 12px; }
-.sec { padding: 11px 0; border-top: 1px solid var(--win-line); }
-.sec:first-of-type { border-top: 0; }
-.sec h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
-.line { display: flex; align-items: center; gap: 14px; }
-.readout { width: 78px; flex: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.readout small { font-weight: 400; color: var(--win-text-2); font-size: 11px; }
-.track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--ctrl-line); }
+.pane { position: absolute; inset: 0; }
+.bar { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--win-line); }
+.bar b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.bar small { display: block; font-size: 11px; color: var(--win-text-2); }
+.tabs { display: flex; gap: 1px; padding: 3px; border-radius: 980px; background: var(--group); }
+.tabs span { padding: 4px 9px; border-radius: 980px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.tabs span.on { background: var(--tab); }
+.page { position: absolute; left: 0; right: 0; top: 48px; padding: 14px 40px; }
+.page h3 { margin: 10px 10px 7px; font-size: 13px; font-weight: 600; }
+.group { background: var(--group); border-radius: 10px; padding: 0 12px; }
+.group + .group { margin-top: 10px; }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 40px; padding: 6px 0; }
+.set + .set { border-top: 1px solid var(--win-line); }
+.set small { display: block; font-size: 11px; color: var(--win-text-2); }
+.slide { display: flex; align-items: center; gap: 12px; }
+.track { position: relative; width: 190px; height: 4px; border-radius: 2px; background: var(--ctrl-line); }
 .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
-.knob { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35), 0 0 0 .5px rgba(0,0,0,.2); }
-.status { height: 18px; margin: 6px 0 0 92px; font-size: 12px; color: var(--ok); display: flex; align-items: center; gap: 5px; opacity: 0; }
-.status svg { width: 13px; height: 13px; }
-.seg { position: relative; display: inline-flex; background: var(--ctrl); border: 1px solid var(--ctrl-line); border-radius: 8px; padding: 2px; }
-.seg .thumb { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 6px; background: var(--accent); }
-.seg span { position: relative; z-index: 1; padding: 4px 16px; font-weight: 500; border-radius: 6px; white-space: nowrap; }
-.seg span.on { color: #fff; }
-.modenote { margin: 8px 0 0; color: var(--win-text-2); font-size: 12px; min-height: 17px; }
-.map { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.knob { position: absolute; top: 50%; width: 20px; height: 16px; margin: -8px 0 0 -10px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35), 0 0 0 .5px rgba(0,0,0,.2); }
+.val { width: 62px; text-align: right; color: var(--win-text-2); font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: 5px; }
+.chips span { padding: 2px 9px; border-radius: 980px; font-size: 12px; background: var(--tab); }
+.chips span.on { background: var(--accent); color: #fff; font-weight: 600; }
+.swap { position: relative; height: 40px; border-top: 1px solid var(--win-line); }
+.swap .set { position: absolute; inset: 0; border: 0; }
+.seg { position: relative; display: inline-flex; background: var(--tab); border-radius: 7px; padding: 2px; }
+.seg .thumb { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 5px; background: var(--ctrl); box-shadow: 0 0 0 .5px var(--ctrl-line); }
+.seg span { position: relative; z-index: 1; padding: 3px 14px; font-weight: 500; white-space: nowrap; }
+.switch { position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--ctrl-line); }
+.switch i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.duo { display: flex; gap: 22px; align-items: flex-start; }
+.duo .art { position: relative; width: 226px; flex: none; height: 330px; }
+.duo .art svg { position: absolute; left: 108px; top: 32px; width: 118px; height: 217px; }
+.call { position: absolute; left: 0; padding: 5px 12px; border-radius: 980px; font-size: 11px; text-align: center; background: var(--win); box-shadow: 0 0 0 1px var(--win-line), 0 2px 6px rgba(0,0,0,.12); }
+.call b { display: block; font-size: 12px; font-weight: 600; }
+.call.on { background: var(--accent); color: #fff; box-shadow: none; }
+.duo .edit { flex: 1; min-width: 0; }
 .popup { position: relative; }
-.pbtn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 170px; padding: 3px 8px 3px 10px; background: var(--ctrl); border: 1px solid var(--ctrl-line); border-radius: 6px; font-weight: 500; }
+.pbtn { display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 130px; white-space: nowrap; }
 .pbtn svg { width: 9px; height: 12px; color: var(--win-text-2); }
-.menu { position: absolute; left: 0; top: 28px; width: 170px; z-index: 5; padding: 4px; border-radius: 8px; background: var(--win); box-shadow: 0 8px 24px rgba(0,0,0,.28), 0 0 0 .5px rgba(128,128,128,.5); opacity: 0; transform-origin: 20px 0; pointer-events: none; }
+.menu { position: absolute; right: 0; top: 24px; width: 150px; z-index: 5; padding: 4px; border-radius: 8px; background: var(--win); box-shadow: 0 8px 24px rgba(0,0,0,.28), 0 0 0 .5px rgba(128,128,128,.5); opacity: 0; transform-origin: 120px 0; pointer-events: none; }
 .menu div { padding: 3px 10px; border-radius: 4px; }
 .menu div.hov { background: var(--accent); color: #fff; }
 .cursor { position: absolute; left: 0; top: 0; width: 22px; height: 28px; z-index: 20; pointer-events: none; will-change: transform; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.4)); }
@@ -200,7 +216,7 @@ footer p { margin: 0; }
 <div class="wrap hero">
   <img class="logo" src="icon.png" alt="" width="112" height="112">
   <h1>Configure your mouse from a native Mac app</h1>
-  <p class="lead">DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in an app that uses under 50&nbsp;MB of memory and opens in under a second.</p>
+  <p class="lead">DPI, the scroll wheel, buttons and gestures for the mouse on your desk, in a small native app that stays out of the way.</p>
   <div class="cta">
     <a class="btn" href="https://github.com/tajshaik24/mouse-master/releases/latest/download/MouseMaster.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a>
     <a class="btn link" href="#features">Learn more ›</a>
@@ -211,10 +227,9 @@ footer p { margin: 0; }
 <div class="wrap demo" aria-label="Animated demo of the Mouse Master window">
   <div class="stage" id="stage">
     <div class="win" id="win" aria-hidden="true">
-      <div class="titlebar"><i></i><i></i><i></i><b>Mouse Master</b></div>
       <div class="body">
         <div class="side">
-          <h4>Mice</h4>
+          <div class="lights"><i></i><i></i><i></i></div>
           <div class="row sel" id="rowA">
             <svg viewBox="0 0 22 22"><path d="M11 2c-3 0-5 2.2-5 5.5v7C6 18 8 20 11 20s5-2 5-5.5v-7C16 4.2 14 2 11 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 2v6" stroke="currentColor" stroke-width="1.5"/></svg>
             <div><span>MX Anywhere 3S</span><small>Bluetooth</small></div>
@@ -231,8 +246,8 @@ footer p { margin: 0; }
   </div>
   <ol class="steps" id="steps">
     <li><button type="button">Pick a mouse in the sidebar.</button></li>
-    <li><button type="button">Drag DPI. The mouse reports the value back.</button></li>
-    <li><button type="button">Switch the wheel between Ratchet, SmartShift and Free Spin.</button></li>
+    <li><button type="button">Drag the sensitivity slider, or pick a preset.</button></li>
+    <li><button type="button">Let the wheel spin freely, or turn on SmartShift.</button></li>
     <li><button type="button">Remap the Forward button to Mission Control.</button></li>
   </ol>
 </div>
@@ -242,10 +257,11 @@ footer p { margin: 0; }
     <h2 class="sh">What it does</h2>
     <p class="intro">Mouse Master asks each mouse what it can do and shows only those settings. There's no list of approved models.</p>
     <div class="grid">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3v15.5l4.3-3.9 2.9 6.4 2.7-1.2-2.9-6.3h6L5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Pointer and scroll</h3><p>DPI that the mouse confirms, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3v15.5l4.3-3.9 2.9 6.4 2.7-1.2-2.9-6.3h6L5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Pointer and scroll</h3><p>DPI across the mouse's full range, pointer speed for mice without a DPI setting, the SmartShift ratchet and free-spin threshold, smooth scrolling and scroll direction.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Buttons and gestures</h3><p>Remap back, forward, middle and extra buttons to Mission Control, App Exposé, desktop switching and more. Hold a button and swipe to run a gesture. A button or swipe can also press a keyboard shortcut, or run a macro of several shortcuts with a set wait between them.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h2.5l2-5 3 11 3-14 3 13 2-5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Thumb wheel and haptics</h3><p>Nine thumb-wheel actions: horizontal scroll, zoom, volume, tabs, brightness and desktops. For haptics, set the intensity, choose from 16 waveforms, or turn on battery-saving mode.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h2.5l2-5 3 11 3-14 3 13 2-5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Thumb wheel and haptics</h3><p>Read directly from recent Logitech mice for finer, steadier sideways scrolling, with its own speed. The wheel can also zoom, change the volume or brightness, switch tabs or desktops, and do something else while you hold a key. Set how strong haptics are and choose from up to 16 vibrations.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5l11 9L12 21V3l5.5 4.5-11 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Every connection</h3><p>Bluetooth, USB, and Logi Bolt or Unifying receivers. Settings come back after your Mac wakes and after the mouse turns off and on.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8 10.5l4 4 4-4M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Backup</h3><p>Save a mouse's settings to a file. Before you restore one, you see what it holds and any keys it would press, and you can undo it afterward.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8.5h19M13 8.5v6.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Menu bar</h3><p>Stays in the menu bar when the window is closed. It lists each connected mouse with its connection and battery; choose one to open its settings.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.3 15.3 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Shortcuts and Spotlight</h3><p>Set, adjust or read DPI, pointer speed, the scroll wheel mode, the SmartShift threshold and haptics, and read the battery. Each action can name a mouse or use the one selected in Mouse Master.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5h-8.5L7 20v-4H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>AI agents</h3><p>Let Claude Code, Claude Desktop or another MCP app change your mouse settings. It's off until you turn it on, and any shortcut or macro an agent sets waits for you to allow it.</p></div>
@@ -260,12 +276,12 @@ footer p { margin: 0; }
     <div class="grid two">
       <div class="card">
         <h3>Logitech mice</h3>
-        <p>Any HID++ 2.0 mouse, trackball or trackpad. DPI, SmartShift, haptics and the thumb wheel need HID++ 2.0. These models also get a labeled diagram of their buttons:</p>
+        <p>Any HID++ 2.0 mouse, trackball or trackpad. DPI, SmartShift and haptics need HID++ 2.0. These models also get a labeled diagram of their buttons:</p>
         <ul class="models"><li>MX Master 4</li><li>MX Master 3S</li><li>MX Master 3</li><li>MX Anywhere 3S</li><li>MX Anywhere 3</li></ul>
       </div>
       <div class="card">
         <h3>Other mice</h3>
-        <p>Back, forward and middle button remapping, gestures and pointer speed.</p>
+        <p>Back, forward and middle button remapping, gestures and pointer speed. Settings for a tilt or side wheel appear after you first scroll sideways with it.</p>
         <p>A mouse appears in the list once it moves or clicks, so a wireless receiver with only a keyboard paired stays out of it.</p>
       </div>
     </div>
@@ -326,33 +342,46 @@ footer p { margin: 0; }
 
   /* ---- build panes ---- */
   var main = document.getElementById("main");
-  var CHECK = '<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="currentColor"/><path d="M4 7.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function pane(id, name, conn, dpi) {
+  var ARROWS = '<svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PRESETS = [800, 1600, 2400, 3200, 4000];
+  function slider(cls, value) {
+    return '<div class="slide ' + cls + '"><div class="track"><div class="fill"></div><div class="knob"></div></div><span class="val">' + value + '</span></div>';
+  }
+  function setSlider(el, f) { el.querySelector(".fill").style.width = el.querySelector(".knob").style.left = (f * 100) + "%"; }
+  function pane(id, name, conn, dpi, tabs) {
     var p = document.createElement("div");
     p.className = "pane"; p.id = "pane" + id;
     p.innerHTML =
-      '<h2>' + name + '</h2><div class="sub">' + conn + '</div>' +
-      '<div class="sec"><h3>Pointer speed</h3><div class="line"><div class="readout"><span class="dpi">' + dpi + '</span> <small>DPI</small></div>' +
-      '<div class="track"><div class="fill"></div><div class="knob"></div></div></div>' +
-      '<div class="status">' + CHECK + '<span class="stxt"></span></div></div>' +
-      '<div class="sec"><h3>Scroll wheel</h3><div class="seg"><div class="thumb"></div><span>Ratchet</span><span>SmartShift</span><span>Free Spin</span></div><p class="modenote"></p></div>' +
-      '<div class="sec"><h3>Buttons</h3>' +
-      '<div class="map"><span>Forward</span><div class="popup"><div class="pbtn"><span class="plabel">Default</span><svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-      '<div class="menu"><div>Default</div><div>Mission Control</div><div>App Exposé</div><div>Next Desktop</div><div>Previous Desktop</div></div></div></div>' +
-      '<div class="map"><span>Back</span><div class="pbtn"><span>Default</span><svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>' +
-      '<div class="map"><span>Middle</span><div class="pbtn"><span>Default</span><svg viewBox="0 0 9 12"><path d="M1 4.5L4.5 1 8 4.5M1 7.5L4.5 11 8 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>';
+      '<div class="bar"><div><b>' + name + '</b><small>' + conn + '</small></div><div class="tabs">' +
+      tabs.map(function (t) { return "<span>" + t + "</span>"; }).join("") + '</div></div>' +
+      '<div class="page p1"><h3>Pointer</h3><div class="group">' +
+      '<div class="set"><span>Sensitivity</span>' + slider("dpi", dpi + " DPI") + '</div>' +
+      '<div class="set"><span>Presets</span><div class="chips">' + PRESETS.map(function (v) { return "<span>" + v + "</span>"; }).join("") + '</div></div></div>' +
+      '<h3 style="margin-top:18px">Scroll wheel</h3><div class="group">' +
+      '<div class="set"><span>Scroll speed<small>How far one notch of the wheel scrolls.</small></span>' + slider("speed", "1×") + '</div></div>' +
+      '<div class="group"><div class="set"><span>SmartShift<small>Flick the wheel and it spins freely, then goes back to notches.</small></span><div class="switch"><i></i></div></div>' +
+      '<div class="swap"><div class="set mode"><span>Wheel mode</span><div class="seg"><div class="thumb"></div><span>Ratchet (Notched)</span><span>Free Spin (Smooth)</span></div></div>' +
+      '<div class="set thr"><span>Threshold</span>' + slider("limit", "30%") + '</div></div></div></div>' +
+      '<div class="page p2"><div class="duo"><div class="art">' +
+      '<svg viewBox="0 0 136 250" fill="none"><path d="M68 3c40 0 60 26 60 66 0 28 5 44 5 82 0 58-24 96-65 96S3 209 3 151c0-38 5-54 5-82C8 29 28 3 68 3Z" fill="var(--win-side)" stroke="var(--ctrl-line)" stroke-width="2"/><path d="M68 3v86M8 86c38 12 82 12 120 0" stroke="var(--ctrl-line)" stroke-width="2"/><rect x="59" y="26" width="18" height="40" rx="9" fill="var(--ctrl-line)"/><path d="M8 116v22M6 146v22" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/></svg>' +
+      '<div class="call on" style="top:122px"><b>Forward</b><span class="clabel">Forward</span></div><div class="call" style="top:170px"><b>Back</b>Back</div></div>' +
+      '<div class="edit"><h3>Forward Button</h3><div class="group"><div class="set"><span>Click</span><div class="popup"><div class="pbtn"><span class="plabel">Forward</span>' + ARROWS + '</div>' +
+      '<div class="menu"><div>Forward</div><div>Mission Control</div><div>App Exposé</div><div>Desktop Left</div><div>Desktop Right</div></div></div></div></div>' +
+      '<div class="group"><div class="set"><span>Gestures<small>Hold the button and move the mouse.</small></span><div class="switch"><i></i></div></div></div></div></div></div>';
     main.appendChild(p);
     var q = function (s) { return p.querySelector(s); };
-    return { el: p, dpi: q(".dpi"), track: q(".track"), fill: q(".fill"), knob: q(".knob"), status: q(".status"), stxt: q(".stxt"),
-      seg: q(".seg"), thumb: q(".thumb"), segs: p.querySelectorAll(".seg span"), note: q(".modenote"),
+    setSlider(q(".speed"), .2); setSlider(q(".limit"), .3); setSlider(q(".dpi"), frac(dpi));
+    q(".p2").style.visibility = "hidden"; q(".thr").style.opacity = 0; q(".tabs span").className = "on";
+    return { el: p, dpi: q(".dpi"), val: q(".dpi .val"), track: q(".dpi .track"), knob: q(".dpi .knob"), chips: p.querySelectorAll(".chips span"),
+      seg: q(".seg"), thumb: q(".thumb"), segs: p.querySelectorAll(".seg span"), sw: q(".p1 .switch"), dot: q(".p1 .switch i"),
+      mode: q(".mode"), thr: q(".thr"), p1: q(".p1"), p2: q(".p2"), tabs: p.querySelectorAll(".tabs span"), clabel: q(".clabel"),
       plabel: q(".plabel"), menu: q(".menu"), items: p.querySelectorAll(".menu div"), pbtn: q(".popup .pbtn") };
   }
-  var A = pane("A", "MX Anywhere 3S", "Bluetooth", 800);
-  var B = pane("B", "MX Master 4", "Logi Bolt", 1000);
-
-  var DMIN = 400, DMAX = 4000;
+  var DMIN = 200, DMAX = 8000;
   function frac(v) { return (v - DMIN) / (DMAX - DMIN); }
-  var NOTES = ["Wheel clicks from notch to notch.", "Wheel switches to free spin when you flick it.", "Wheel spins without notches."];
+  var A = pane("A", "MX Anywhere 3S", "Bluetooth", 800, ["Pointer & Scrolling", "Buttons", "Backup"]);
+  var B = pane("B", "MX Master 4", "Logi Bolt", 1600, ["Pointer & Scrolling", "Thumb Wheel", "Buttons", "Haptics", "Backup"]);
+  A.chips[0].className = "on";
 
   /* ---- layout-dependent geometry (window coordinates) ---- */
   var win = document.getElementById("win"), stage = document.getElementById("stage");
@@ -371,20 +400,19 @@ footer p { margin: 0; }
     segPos = [].map.call(B.segs, function (s) { var o = rel(s); return { x: o.x - base.x, w: o.w, cx: o.x + o.w / 2, cy: o.y + o.h / 2 }; });
     var a0 = rel(A.segs[0]), ab = rel(A.seg);
     A.thumb.style.width = a0.w + "px"; A.thumb.style.transform = "translateX(" + (a0.x - ab.x) + "px)";
-    A.segs[0].className = "on";
     var tr = rel(B.track);
     function kx(v) { return tr.x + frac(v) * tr.w; }
     var ky = tr.y + tr.h / 2;
-    var rb = rel(rowB), pb = rel(B.pbtn);
-    var mi = rel(B.items[1]);
+    var rb = rel(rowB), sw = rel(B.sw), tab = rel(B.tabs[2]), pb = rel(B.pbtn), mi = rel(B.items[1]);
     KF = [
-      [0, 690, 120], [800, 690, 120], [1600, rb.x + 90, rb.y + rb.h / 2], [1900, rb.x + 90, rb.y + rb.h / 2],
-      [2800, kx(1000), ky], [3100, kx(1000), ky], [4900, kx(2400), ky], [5300, kx(2400), ky],
-      [6200, segPos[2].cx - 8, segPos[2].cy], [6600, segPos[2].cx - 8, segPos[2].cy],
-      [7600, segPos[1].cx, segPos[1].cy], [8000, segPos[1].cx, segPos[1].cy],
-      [9200, pb.x + 60, pb.y + pb.h / 2], [9700, pb.x + 60, pb.y + pb.h / 2],
-      [10700, mi.x + 70, mi.y + mi.h / 2], [11100, mi.x + 70, mi.y + mi.h / 2],
-      [12200, 520, 440], [LOOP, 520, 440]
+      [0, 690, 430], [800, 690, 430], [1600, rb.x + 90, rb.y + rb.h / 2], [1900, rb.x + 90, rb.y + rb.h / 2],
+      [2800, kx(1600), ky], [3100, kx(1600), ky], [4900, kx(4000), ky], [5300, kx(4000), ky],
+      [6200, segPos[1].cx, segPos[1].cy], [6600, segPos[1].cx, segPos[1].cy],
+      [7500, sw.x + sw.w / 2, sw.y + sw.h / 2], [7900, sw.x + sw.w / 2, sw.y + sw.h / 2],
+      [8900, tab.x + tab.w / 2, tab.y + tab.h / 2], [9200, tab.x + tab.w / 2, tab.y + tab.h / 2],
+      [9900, pb.x + 80, pb.y + pb.h / 2], [10200, pb.x + 80, pb.y + pb.h / 2],
+      [11100, mi.x + 70, mi.y + mi.h / 2], [11400, mi.x + 70, mi.y + mi.h / 2],
+      [12400, 600, 440], [LOOP, 600, 440]
     ];
     render(cur);
   }
@@ -399,18 +427,12 @@ footer p { margin: 0; }
   }
 
   /* ---- scene state as a pure function of time (ms) ---- */
-  var T_SEL = 1700, T_DRAG0 = 3100, T_DRAG1 = 4900, T_FREE = 6600, T_SMART = 8000, T_MENU = 9700, T_PICK = 11100;
+  var T_SEL = 1700, T_DRAG0 = 3100, T_DRAG1 = 4900, T_FREE = 6600, T_SMART = 7800, T_TAB = 9100, T_MENU = 10100, T_PICK = 11300;
   var stepEls = document.querySelectorAll("#steps li");
   // where each step's part of the loop starts, and (for reduced motion) a moment showing its result
-  var STEP_AT = [350, 2200, 5800, 8800], STEP_DONE = [2100, 5700, 8700, END];
+  var STEP_AT = [350, 2200, 5500, 8300], STEP_DONE = [2100, 5400, 8250, END];
   var cur = 0, picked = -1;
   function fmt(v) { return String(Math.round(v / 50) * 50); }
-  function segState(t) {
-    // returns [fromIndex, toIndex, spring progress]
-    if (t < T_FREE) return [0, 0, 1];
-    if (t < T_SMART) return [0, 2, spring((t - T_FREE) / 1000, 260, 22)];
-    return [2, 1, spring((t - T_SMART) / 1000, 260, 22)];
-  }
   function render(t) {
     cur = t;
     var fadeIn = reduce ? 1 : clamp(t / 350, 0, 1), fadeOut = reduce ? 1 : clamp((LOOP - t) / 350, 0, 1);
@@ -423,24 +445,25 @@ footer p { margin: 0; }
     A.el.style.opacity = sel ? clamp(1 - (t - T_SEL) / 160, 0, 1) : 1;
     B.el.style.opacity = sel ? clamp((t - T_SEL - 60) / 240, 0, 1) : 0;
     B.el.style.transform = "translateY(" + ((1 - sp) * 8) + "px)";
-    A.fill.style.width = (frac(800) * 100) + "%"; A.knob.style.left = (frac(800) * 100) + "%";
 
-    // DPI
-    var v = t < T_DRAG0 ? 1000 : t < T_DRAG1 ? lerp(1000, 2400, ease((t - T_DRAG0) / (T_DRAG1 - T_DRAG0))) : 2400;
-    var dragging = t >= 3000 && t < 5000;
-    B.dpi.textContent = fmt(v);
-    B.fill.style.width = (frac(v) * 100) + "%"; B.knob.style.left = (frac(v) * 100) + "%";
-    B.knob.style.transform = dragging ? "scale(1.12)" : "none";
-    B.stxt.textContent = "Mouse confirmed " + fmt(2400) + " DPI";
-    B.status.style.opacity = clamp((t - 5300) / 250, 0, 1);
+    // sensitivity: the number follows the knob
+    var v = t < T_DRAG0 ? 1600 : t < T_DRAG1 ? lerp(1600, 4000, ease((t - T_DRAG0) / (T_DRAG1 - T_DRAG0))) : 4000;
+    B.val.textContent = fmt(v) + " DPI";
+    setSlider(B.dpi, frac(v));
+    for (var i = 0; i < PRESETS.length; i++) B.chips[i].className = fmt(v) === String(PRESETS[i]) ? "on" : "";
 
-    // scroll mode
-    var ss = segState(t), pos = lerp(segPos[ss[0]] ? segPos[ss[0]].x : 0, segPos[ss[1]] ? segPos[ss[1]].x : 0, ss[2]);
-    var wd = lerp(segPos[ss[0]].w, segPos[ss[1]].w, ss[2]);
-    B.thumb.style.transform = "translateX(" + pos + "px)"; B.thumb.style.width = wd + "px";
-    var mode = t < T_FREE ? 0 : t < T_SMART ? 2 : 1;
-    for (var i = 0; i < 3; i++) B.segs[i].className = i === (ss[2] > .3 ? ss[1] : ss[0]) ? "on" : "";
-    B.note.textContent = NOTES[mode];
+    // wheel mode, then SmartShift, which swaps the mode for its threshold
+    var fs = spring((t - T_FREE) / 1000, 260, 26), on = clamp(spring((t - T_SMART) / 1000, 260, 32), 0, 1);
+    B.thumb.style.transform = "translateX(" + lerp(segPos[0].x, segPos[1].x, fs) + "px)";
+    B.thumb.style.width = lerp(segPos[0].w, segPos[1].w, fs) + "px";
+    B.sw.style.background = t >= T_SMART ? "var(--accent)" : "";
+    B.dot.style.transform = "translateX(" + (on * 16) + "px)";
+    B.mode.style.opacity = 1 - on; B.thr.style.opacity = on;
+
+    // Buttons tab
+    var second = t >= T_TAB;
+    B.p1.style.visibility = second ? "hidden" : ""; B.p2.style.visibility = second ? "" : "hidden";
+    for (var n = 0; n < B.tabs.length; n++) B.tabs[n].className = n === (second ? 2 : 0) ? "on" : "";
 
     // menu
     var mo = spring((t - T_MENU) / 1000, 400, 28);
@@ -448,17 +471,17 @@ footer p { margin: 0; }
     var mop = !open ? 0 : t < T_PICK ? clamp(mo, 0, 1) : clamp(1 - (t - T_PICK) / 160, 0, 1);
     B.menu.style.opacity = mop;
     B.menu.style.transform = "scale(" + lerp(.96, 1, clamp(mo, 0, 1)) + ")";
-    for (var j = 0; j < B.items.length; j++) B.items[j].className = (j === 1 && t >= 10700 && t < T_PICK + 160) ? "hov" : "";
-    B.plabel.textContent = t >= T_PICK ? "Mission Control" : "Default";
+    for (var j = 0; j < B.items.length; j++) B.items[j].className = (j === 1 && t >= 10900 && t < T_PICK + 160) ? "hov" : "";
+    B.plabel.textContent = B.clabel.textContent = t >= T_PICK ? "Mission Control" : "Forward";
 
     // cursor
     var c = cursorAt(t);
-    var press = (t > 1650 && t < 1800) || (t > 3000 && t < 5000) || (t > 6550 && t < 6700) || (t > 7950 && t < 8100) || (t > 9650 && t < 9800) || (t > 11050 && t < 11200);
+    var press = (t > 3000 && t < 5000) || [T_SEL, T_FREE, T_SMART, T_TAB, T_MENU, T_PICK].some(function (c) { return t > c - 50 && t < c + 100; });
     cursor.style.transform = "translate(" + (c[0] - 3) + "px," + (c[1] - 2) + "px) scale(" + (press ? .9 : 1) + ")";
     cursor.style.opacity = reduce ? 0 : 1;
 
     // step list
-    var s = t < 2200 ? 0 : t < 5800 ? 1 : t < 8800 ? 2 : 3;
+    var s = t < 2200 ? 0 : t < 5500 ? 1 : t < 8300 ? 2 : 3;
     if (reduce) s = picked;
     for (var k = 0; k < stepEls.length; k++) {
       stepEls[k].className = k === s ? "on" : "";
